@@ -1,0 +1,124 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#080808;color:#f5f1e8;
+ font-family:Georgia,serif;min-height:100vh;
+ display:flex;align-items:center;justify-content:center;
+ padding:24px;
+}
+main{width:100%;max-width:650px;text-align:center}
+.slide{display:none;animation:fade .7s ease}
+.slide.active{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(15px)}to{opacity:1;transform:translateY(0)}}
+.gold{color:#d6b66b}
+.small{letter-spacing:5px;text-transform:uppercase;font-size:11px;color:#b9a16d}
+h1{font-size:clamp(38px,10vw,68px);font-weight:normal;margin:24px 0}
+p{font-family:Arial,sans-serif;color:#c9c5bc;line-height:1.9;font-size:15px}
+button{
+ background:#d6b66b;color:#111;border:0;padding:13px 27px;
+ margin:8px;border-radius:3px;font-weight:bold;cursor:pointer
+}
+button.back{background:transparent;color:#d6b66b;border:1px solid #8b7545}
+video{width:100%;max-height:420px;margin-top:20px;border:1px solid #8b7545}
+.line{width:55px;height:1px;background:#b99b5c;margin:25px auto}
+#progress{height:2px;background:#29251e;margin:30px auto;width:100%}
+#bar{height:2px;background:#d6b66b;width:14.28%;transition:.3s}
+</style>
+</head>
+<body>
+<main>
+<div class="small">A little surprise for you</div>
+<div id="progress"><div id="bar"></div></div>
+
+<section class="slide active">
+<div class="line"></div>
+<div class="small">A special day</div>
+<h1>Hey, <span class="gold">Birthday Girl.</span></h1>
+<p>Hari ini ada seseorang yang bertambah usia.<br>
+Dan sepertinya seseorang itu adalah kamu.</p>
+<p>Jadi, luangkan sedikit waktumu.<br>Ada sesuatu yang ingin kusampaikan.</p>
+</section>
+
+<section class="slide">
+<div class="small">Chapter 01</div>
+<h1>Happy <span class="gold">Birthday!</span></h1>
+<p>Selamat ulang tahun! Semoga hari-harimu dipenuhi hal-hal baik, kesehatan, kebahagiaan, dan banyak alasan untuk tersenyum.</p>
+<p>Semoga semua yang sedang kamu usahakan perlahan menemukan jalannya.</p>
+</section>
+
+<section class="slide">
+<div class="small">Chapter 02</div>
+<h1>A little <span class="gold">Reminder.</span></h1>
+<p>Jangan terlalu keras kepada dirimu sendiri, ya.</p>
+<p>Kamu tidak harus selalu kuat, tidak harus selalu tahu jawabannya, dan tidak harus menyelesaikan semuanya dalam satu hari.</p>
+<p>Istirahat juga termasuk bagian dari perjalanan.</p>
+</section>
+
+<section class="slide">
+<div class="small">Chapter 03</div>
+<h1>Random <span class="gold">Thoughts.</span></h1>
+<p>Semoga rezekimu lancar, urusanmu dimudahkan, dan orang-orang baik selalu ada di sekitarmu.</p>
+<p>Semoga juga kuota internetmu tidak habis saat sedang seru-serunya menonton sesuatu.</p>
+<p>Karena itu tragedi yang tidak perlu terjadi di hari ulang tahun.</p>
+</section>
+
+<section class="slide">
+<div class="small">Chapter 04</div>
+<h1>A message <span class="gold">for you.</span></h1>
+<p>Daripada membaca terlalu banyak tulisan, kali ini dengarkan langsung dariku.</p>
+<video controls playsinline preload="metadata">
+<source src="video-saya.mp4" type="video/mp4">
+Browser tidak mendukung video.
+</video>
+</section>
+
+<section class="slide">
+<div class="small">Chapter 05</div>
+<h1>Just <span class="gold">you.</span></h1>
+<p>Sedikit dokumentasi tentang seseorang yang sedang berulang tahun.</p>
+<p>Silakan menikmati video ini. Tidak perlu memberi rating, ini bukan lomba film.</p>
+<video controls playsinline preload="metadata">
+<source src="video-dia.mp4" type="video/mp4">
+Browser tidak mendukung video.
+</video>
+</section>
+
+<section class="slide">
+<div class="line"></div>
+<div class="small">The final page</div>
+<h1>Stay <span class="gold">wonderful.</span></h1>
+<p>Semoga tahun ini membawa lebih banyak kebahagiaan, pengalaman baru, dan cerita indah untuk dikenang.</p>
+<p>Teruslah menjadi dirimu sendiri. Selamat ulang tahun sekali lagi!</p>
+<h1 class="gold">Enjoy your day.</h1>
+<p>— A little birthday surprise</p>
+</section>
+
+<div style="margin-top:28px">
+<button class="back" id="back" onclick="move(-1)" style="display:none">Back</button>
+<button id="next" onclick="move(1)">Next →</button>
+</div>
+<p id="count" style="font-size:11px;letter-spacing:2px">01 / 07</p>
+</main>
+<script>
+let current=0;
+const slides=document.querySelectorAll('.slide');
+function move(direction){
+ slides[current].classList.remove('active');
+ current=Math.max(0,Math.min(slides.length-1,current+direction));
+ slides[current].classList.add('active');
+ document.getElementById('back').style.display=current===0?'none':'inline-block';
+ document.getElementById('next').style.display=current===slides.length-1?'none':'inline-block';
+ document.getElementById('count').textContent=
+ String(current+1).padStart(2,'0')+' / '+String(slides.length).padStart(2,'0');
+ document.getElementById('bar').style.width=((current+1)/slides.length*100)+'%';
+}
+</script>
+</body>
+</html>
