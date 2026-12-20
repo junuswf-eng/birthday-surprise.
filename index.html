@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HBD! Ada Sesuatu Buat Kamu</title>
+  <style>
+    :root {
+      --bg1: #1a1026;
+      --bg2: #2b1438;
+      --card: rgba(28, 19, 43, 0.9);
+      --text: #fff8fb;
+      --muted: #decce6;
+      --accent: #ff5d8f;
+      --gold: #ffd166;
+      --border: rgba(255, 255, 255, 0.14);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: "Inter", system-ui, -apple-system, sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at 15% 15%, rgba(255, 93, 143, 0.28), transparent 40%),
+        radial-gradient(circle at 85% 20%, rgba(255, 209, 102, 0.22), transparent 42%),
+        radial-gradient(circle at 50% 95%, rgba(123, 97, 255, 0.25), transparent 50%),
+        linear-gradient(160deg, var(--bg1), var(--bg2));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 16px;
+      overflow-x: hidden;
+    }
+
+    .confetti {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+
+    .confetti span {
+      position: absolute;
+      top: -12px;
+      width: 10px;
+      height: 16px;
+      border-radius: 3px;
+      opacity: 0.78;
+      animation: fall linear infinite;
+    }
+
+    @keyframes fall {
+      to {
+        transform: translateY(108vh) rotate(540deg);
+      }
+    }
+
+    .wrap {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 720px;
+    }
+
+    .card {
+      background: var(--card);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--border);
+      border-radius: 26px;
+      padding: 32px 24px;
+      box-shadow: 0 24px 70px rgba(0, 0, 0, 0.45);
+    }
+
+    .lock-screen {
+      text-align: center;
+      padding: 14px 6px;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(255, 209, 102, 0.16);
+      color: var(--gold);
+      font-weight: 700;
+      font-size: 0.85rem;
+      margin-bottom: 14px;
+    }
+
+    h1 {
+      margin: 0 0 10px;
+      font-size: clamp(1.6rem, 4.5vw, 2.25rem);
+      line-height: 1.22;
+    }
+
+    p {
+      margin: 0 0 14px;
+      line-height: 1.78;
+      color: var(--muted);
+    }
+
+    .pass-row {
+      display: flex;
+      gap: 10px;
+      max-width: 400px;
+      margin: 22px auto 10px;
+    }
+
+    input[type="password"] {
+      flex: 1;
+      padding: 14px 16px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.08);
+      color: #fff;
+      font-size: 1rem;
+      outline: none;
+    }
+
+    input[type="password"]:focus {
+      border-color: var(--accent);
+    }
+
+    button {
+      padding: 14px 20px;
+      border: 0;
+      border-radius: 14px;
+      font-weight: 700;
+      font-size: 0.98rem;
+      cursor: pointer;
+      background: linear-gradient(135deg, var(--accent), #ff8fab);
+      color: #fff;
+    }
+
+    button.secondary {
+      background: rgba(255, 255, 255, 0.12);
+      color: var(--text);
+    }
+
+    button:disabled {
+      opacity: 0.35;
+      cursor: not-allowed;
+    }
+
+    .err {
+      color: #ff9ebb;
+      min-height: 22px;
+      font-size: 0.92rem;
+    }
+
+    .app { display: none; }
+    .app.show { display: block; }
+
+    .progress {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 22px;
+    }
+
+    .dot {
+      flex: 1;
+      height: 6px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.16);
+      transition: background 0.25s;
+    }
+
+    .dot.active {
+      background: linear-gradient(90deg, var(--accent), var(--gold));
+    }
+
+    .slide {
+      display: none;
+      animation: fadeIn 0.3s ease;
+    }
+
+    .slide.active { display: block; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .joke {
+      border-left: 3px solid var(--gold);
+      background: rgba(255, 209, 102, 0.1);
+      padding: 14px 16px;
+      border-radius: 0 14px 14px 0;
+      color: #fff2cc;
+      font-style: italic;
+      margin: 18px 0;
+    }
+
+    video {
+      width: 100%;
+      border-radius: 16px;
+      background: #000;
+      margin-top: 10px;
+    }
+
+    .nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-top: 26px;
+    }
+
+    .counter {
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <div class="confetti" id="confetti"></div>
+
+  <main class="wrap">
+    <section class="card">
+      <div class="lock-screen" id="lockScreen">
+        <span class="badge">🎂 Khusus Hari Ultah</span>
+        <h1>Eits, nggak bisa asal masuk ya</h1>
+        <p>Masukin kode rahasianya dulu. Kalau lupa, yaudah... anggep aja ini kuis persahabatan.</p>
+        <form class="pass-row" id="unlockForm">
+          <input type="password" id="passInput" placeholder="Ketik password..." autocomplete="off" required />
+          <button type="submit">Buka</button>
+        </form>
+        <div class="err" id="errMsg"></div>
+      </div>
+
+      <div class="app" id="appScreen">
+        <div class="progress" id="progressBar"></div>
+
+        <!-- Slide 1 -->
+        <div class="slide active">
+          <span class="badge">🎉 HBD!</span>
+          <h1>Serius, ini awalnya cuma gara-gara FYP</h1>
+          <p>Jujur ya, sampai sekarang aku masih suka senyum sendiri kalau inget awal mula. Dari sekian banyak orang di TikTok, entah tombol "Not interested" aku lagi ngambek atau gimana, kok bisa nyangkutnya ke kamu. Awalnya cuma kagum dari jauh—kayak liat menu enak tapi dompet lagi mode hemat.</p>
+          <div class="joke">
+            Kalau dipikir-pikir, algoritma TikTok itu lebih jago nyari jodoh daripada mak comblang komplek. Bedanya, dia nggak minta amplop.
+          </div>
+        </div>
+
+        <!-- Slide 2 -->
+        <div class="slide">
+          <span class="badge">✈️ Plot Twist</span>
+          <h1>Dari "Nggak Mungkin" Jadi Kenalan</h1>
+          <p>Nggak pernah kebayang sih bakal beneran ngobrol sama kamu. Apalagi pas awal kenal kamu masih kuliah di Jepang—rasanya kayak ngobrol sama NPC di luar server. Seneng banget sekarang kamu lagi di Indo, tapi ya bentar lagi balik lagi ke Jepang buat kerja. Dari anak tugas &amp; deadline, naik pangkat jadi pejuang yen.</p>
+          <div class="joke">
+            Semoga di Jepang nanti kerjamu lancar, bosnya nggak aneh-aneh, dan kalau kangen Indo jangan malah ngeliatin harga tiket sambil tarik napas panjang.
+          </div>
+        </div>
+
+        <!-- Slide 3 -->
+        <div class="slide">
+          <span class="badge">🎥 Video 1</span>
+          <h1>Suara Asli (No Script, No Jaim)</h1>
+          <p>Ini ucapan langsung dari aku. Maaf kalau agak belepotan dikit—namanya juga manusia, bukan AI yang tinggal generate.</p>
+          <video controls preload="metadata" playsinline>
+            <source src="video-ucapan.mp4" type="video/mp4" />
+          </video>
+        </div>
+
+        <!-- Slide 4 -->
+        <div class="slide">
+          <span class="badge">🎬 Video 2</span>
+          <h1>Hasil Editan (Mohon Jangan Di-judge Terlalu Keras)</h1>
+          <p>Udah aku editin khusus buat kamu. Anggep aja ini versi director's cut yang dibikin pakai niat, kopi, dan sedikit doa biar nggak crash.</p>
+          <video controls preload="metadata" playsinline>
+            <source src="video-edit.mp4" type="video/mp4" />
+          </video>
+        </div>
+
+        <div class="nav">
+          <button type="button" class="secondary" id="prevBtn">Balik</button>
+          <span class="counter" id="counterText">Slide 1 / 4</span>
+          <button type="button" id="nextBtn">Lanjut</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    // Password: 2121
+    const PASSWORD_HASH = "8d23cf6c86e834a7aa6eded54c26ce2bb2e74903538c61bdd5d2197997ab2f72";
+
+    async function sha256(text) {
+      const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text));
+      return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, "0")).join("");
+    }
+
+    const unlockForm = document.getElementById("unlockForm");
+    const passInput = document.getElementById("passInput");
+    const errMsg = document.getElementById("errMsg");
+    const lockScreen = document.getElementById("lockScreen");
+    const appScreen = document.getElementById("appScreen");
+
+    unlockForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const inputHash = await sha256(passInput.value.trim());
+      if (inputHash === PASSWORD_HASH) {
+        lockScreen.style.display = "none";
+        appScreen.classList.add("show");
+      } else {
+        errMsg.textContent = "Salah password, woi. Coba inget-inget lagi!";
+      }
+    });
+
+    const slides = Array.from(document.querySelectorAll(".slide"));
+    const progressBar = document.getElementById("progressBar");
+    const counterText = document.getElementById("counterText");
+    const prevBtn = document.getElementById("prevBtn");
+    const nextBtn = document.getElementById("nextBtn");
+    let current = 0;
+
+    slides.forEach((_, i) => {
+      const d = document.createElement("div");
+      d.className = "dot" + (i === 0 ? " active" : "");
+      progressBar.appendChild(d);
+    });
+
+    const dots = Array.from(progressBar.children);
+
+    function renderSlide() {
+      slides.forEach((s, i) => s.classList.toggle("active", i === current));
+      dots.forEach((d, i) => d.classList.toggle("active", i === current));
+      counterText.textContent = `Slide ${current + 1} / ${slides.length}`;
+      prevBtn.disabled = current === 0;
+      nextBtn.textContent = current === slides.length - 1 ? "Udah Tamat 🎉" : "Lanjut";
+      nextBtn.disabled = current === slides.length - 1;
+      document.querySelectorAll("video").forEach(v => v.pause());
+    }
+
+    prevBtn.addEventListener("click", () => {
+      if (current > 0) { current--; renderSlide(); }
+    });
+
+    nextBtn.addEventListener("click", () => {
+      if (current < slides.length - 1) { current++; renderSlide(); }
+    });
+
+    renderSlide();
+
+    const confetti = document.getElementById("confetti");
+    const colors = ["#ff5d8f", "#ffd166", "#7b61ff", "#4cc9f0", "#ff9ebb"];
+    for (let i = 0; i < 28; i++) {
+      const el = document.createElement("span");
+      el.style.left = Math.random() * 100 + "%";
+      el.style.background = colors[i % colors.length];
+      el.style.animationDuration = (6 + Math.random() * 7) + "s";
+      el.style.animationDelay = (-Math.random() * 10) + "s";
+      confetti.appendChild(el);
+    }
+  </script>
+</body>
+</html>
